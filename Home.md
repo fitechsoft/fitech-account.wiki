@@ -11,56 +11,7 @@
 
 目前广泛接受的业务逻辑层（分层模式设计）多采用[领域对象](https://martinfowler.com/eaaCatalog/domainModel.html)模式设计。如何厘清一个业务应用系统中的领域对象及其间关系并不是一个简单的工作，这项工作一般而言需要产出如下图所示的一个领域对象模型(下图待更新)。
 
-<uml>
-package com.fitech.base.model {
-  class FBEntity 
-  class FBSubject
-  class FBObject
-}
-
-package com.fitech.account.model {
-  abstract class FAObject
-  abstract class FAReport
-  abstract class FARow
-  class FAField
-  abstract class FAReportTemplate
-  abstract class FARowTemplate
-  class FAFieldType
-}
-
-package com.fitech.account.ledger.model {
-  class FALedgerReport
-  class FALedgerRow
-  class FALedgerReportTemplate
-  class FALedgerRowTemplate
-}
-
-FBEntity <|-- FBObject
-FBEntity <|-- FBSubject
-
-FBObject <|-- FAObject
-FAObject <|-- FAReport
-FAObject <|-- FARow
-FAObject <|-- FAField
-FAObject <|-- FAReportTemplate
-FAObject <|-- FARowTemplate
-FAObject <|-- FAFieldType
-
-
-FAReport <|-- FALedgerReport
-FARow <|-- FALedgerRow
-FAReportTemplate <|-- FALedgerReportTemplate
-FARowTemplate <|-- FALedgerRowTemplate
-
-FAReport "1" *-- "many" FARow : cotains >
-FARow "1" *-- "many" FAField : cotains >
-FAField "1" --> FAFieldType : comes from >
-FAReport "1" --> "0..1" FAReportTemplate : associates >
-FARow "1" --> "1" FARowTemplate : comes from >
-FAReportTemplate "1" *-- "1" FARowTemplate : contains <
-FARowTemplate "1" *-- "many" FAFieldType : contains >
-
-</uml>
+![领域模型](http://www.plantuml.com/plantuml/svg/BSPB3i8W403Gg-W1P0YMOhqD38EGy6bW9hs-BdohToyTgqIIMM-P-LnlWEalzIcS9SYYYQCpTLOu6gJ2X7cDnFy-FEAGpa1aD-VqhdLukfV5NLCq5WaF2iOS8LfhlCO4qYh4qNpfwlpz2m00)
 
 这些对象的建模过程是设计开发团队与用户（领域专家）通过反复讨论达成认知一致后形成的。这个讨论过程可以从高层需求表达的用例开始，从中慢慢挖掘出所期待的领域对象模型。例如在Fitech Account的例子中,首先可以画出用例模型。
 
